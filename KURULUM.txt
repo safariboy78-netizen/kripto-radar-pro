@@ -1,0 +1,15 @@
+KRİPTO RADAR PRO — ANDROID PWA
+
+Bu paket, mevcut V27 Telegram bağlantılı test sürümünün Android'e kurulabilir PWA kabuğudur. Orijinal V27 dosyası değiştirilmedi.
+
+KURULUM:
+1) Bu klasörü HTTPS destekleyen bir statik web sunucusuna yükleyin (ör. kendi alan adınız veya Netlify).
+2) Android telefonda yayınlanan HTTPS adresini Chrome ile açın.
+3) Chrome menüsü > Uygulamayı yükle / Ana ekrana ekle seçeneğine dokunun.
+4) Kripto Radar Pro simgesi telefona eklenir ve tam ekran uygulama gibi açılır.
+
+ÖNEMLİ:
+- Bu paket APK/AAB değildir; Android'in PWA yükleme biçimidir. Google Play Store'a göndermek için ayrıca Android Trusted Web Activity veya benzeri paketleme, imzalama ve Play Console incelemesi gerekir.
+- Canlı Binance verileri internet gerektirir. Çevrimdışı önbellek yalnızca uygulama kabuğunu saklar.
+- Telegram bot köprüsü ayrı Python sunucusudur; bu HTML paketi tek başına arka plan Telegram servisini barındırmaz.
+- Sanal alım-satım ekranı gerçek Binance emri göndermez.
