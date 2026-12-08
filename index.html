@@ -640,8 +640,47 @@ let multiWaitCount=0;const multiWait=setInterval(()=>{if(window.TradingView){cle
  $('futStop').addEventListener('click',()=>{futStop=true;$('futState').textContent='Durdurma isteği alındı'});
  // BIST watchlist: manual data only, no fabricated quote feed.
  let bist=JSON.parse(localStorage.getItem('kradar_bist')||'[]');function renderBist(){$('bistRows').innerHTML=bist.length?bist.map((x,i)=>'<tr><td><b>'+x.code+'</b></td><td>'+fmt(x.price,2)+' TL</td><td>'+(x.target?fmt(x.target,2)+' TL':'—')+'</td><td class="'+(x.target&&x.price?((x.target-x.price)>=0?'up':'down'):'muted')+'">'+(x.target&&x.price?fmt((x.target/x.price-1)*100,2)+'%':'—')+'</td><td><button class="secondary" data-bdel="'+i+'">Sil</button></td></tr>').join(''):'<tr><td colspan="5">Henüz hisse eklenmedi.</td></tr>';document.querySelectorAll('[data-bdel]').forEach(b=>b.onclick=()=>{bist.splice(+b.dataset.bdel,1);localStorage.setItem('kradar_bist',JSON.stringify(bist));renderBist()})}renderBist();$('bistAdd').onclick=()=>{let code=$('bistCode').value.trim().toUpperCase(),price=+$('bistPrice').value,target=+$('bistTarget').value;if(!/^[A-Z0-9]{3,12}$/.test(code)||price<=0){$('bistCode').focus();return}bist.push({code,price,target:target>0?target:null});localStorage.setItem('kradar_bist',JSON.stringify(bist));$('bistCode').value='';$('bistPrice').value='';$('bistTarget').value='';renderBist()};
- // Transparent rules-based AI summary based on the actual latest Spot scan.
- $('aiRefresh').onclick=()=>{let a=window.kradarSpotResults||[];if(!a.length){$('aiOutput').textContent='Henüz Spot tarama sonucu yok. Önce TÜM COİNLERİ TARA düğmesine bas.';return}let longs=a.filter(x=>x.label.includes('LONG')).sort((x,y)=>y.longScore-x.longScore).slice(0,5),shorts=a.filter(x=>x.label.includes('SHORT')).sort((x,y)=>y.shortScore-x.shortScore).slice(0,5),dumps=a.filter(x=>x.label.includes('DUMP')).slice(0,5),pumps=a.filter(x=>x.label.includes('PUMP')).slice(0,5);$('aiOutput').innerHTML='<b>Teknik tarama özeti ('+a.length+' parite)</b><p class="scan-note">LONG: '+(longs.map(x=>x.symbol+' ('+x.longScore+'/6)').join(', ')||'belirgin aday yok')+'</p><p class="scan-note">SHORT: '+(shorts.map(x=>x.symbol+' ('+x.shortScore+'/6)').join(', ')||'belirgin aday yok')+'</p><p class="scan-note">PUMP: '+(pumps.map(x=>x.symbol).join(', ')||'aday yok')+' · DUMP: '+(dumps.map(x=>x.symbol).join(', ')||'aday yok')+'</p><p class="scan-note">Bu, indikatörlere dayalı otomatik özet; haber, temel analiz veya gerçek AI modeli değildir. Sinyal tek başına işlem kararı değildir.</p>'};
+ // RADAR AI V2 · çoklu teyit, çelişki ve aşırı hareket filtresi (salt-okunur).
+ $('aiRefresh').onclick=()=>{
+  const a=window.kradarSpotResults||[],host=$('aiOutput');
+  if(!a.length){host.textContent='Henüz Spot tarama sonucu yok. Önce TÜM COİNLERİ TARA düğmesine bas.';return}
+  const safe=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const n=v=>Number.isFinite(+v)?+v:0;
+  const score=x=>{
+   const side=String(x.label||'').includes('LONG')?'LONG':String(x.label||'').includes('SHORT')?'SHORT':'';
+   if(!side)return {...x,side,quality:0,checks:0,conflicts:0,status:'YÖNSEL SİNYAL YOK',reasons:[]};
+   const long=side==='LONG', ema=(n(x.e9)>n(x.e21))===long, macd=(n(x.hist)>=0)===long, m15=(n(x.change15)>=0)===long;
+   const vol=n(x.vx),rsi=n(x.rsi),change=n(x.change),move15=n(x.change15);
+   const rsiOK=long?(rsi>=45&&rsi<=70):(rsi>=30&&rsi<=55);
+   const volumeOK=vol>=1.0, extended=Math.abs(move15)>=5||Math.abs(change)>=20||rsi>=78||rsi<=22;
+   const checks=[ema,macd,m15,volumeOK,rsiOK].filter(Boolean).length;
+   const conflicts=[ema,macd,m15].filter(v=>!v).length;
+   let quality=40+(ema?15:0)+(macd?15:0)+(m15?10:0)+(vol>=1.2?10:vol>=.8?5:0)+(rsiOK?10:0);
+   if(extended)quality-=20;if(conflicts>=2)quality-=15;if(vol<.5)quality-=10;
+   quality=Math.max(0,Math.min(100,quality));
+   const reasons=[];
+   if(!ema)reasons.push('EMA yönü ters');if(!macd)reasons.push('MACD teyidi yok');if(!m15)reasons.push('15dk hareket ters');
+   if(vol<.8)reasons.push('hacim zayıf ('+vol.toFixed(2)+'x)');else if(vol>=1.2)reasons.push('hacim teyidi var');
+   if(!rsiOK)reasons.push('RSI uygun bölgede değil ('+rsi.toFixed(1)+')');
+   if(extended)reasons.push('aşırı hareket/kovalama riski');
+   if(long&&change< -2||!long&&change>2)reasons.push('24s değişim yönle çelişiyor');
+   const status=extended?'AŞIRI HAREKET · BEKLE':conflicts>=2?'ÇELİŞKİLİ · BEKLE':checks>=4&&conflicts===0?'GÜÇLÜ TEKNİK UYUM':checks>=3?'TEYİT BEKLE':'ZAYIF · ELE';
+   return {...x,side,quality,checks,conflicts,status,reasons};
+  };
+  const analyzed=a.map(score),candidates=analyzed.filter(x=>x.side).sort((x,y)=>y.quality-x.quality);
+  const longs=candidates.filter(x=>x.side==='LONG'),shorts=candidates.filter(x=>x.side==='SHORT');
+  const strong=candidates.filter(x=>x.status==='GÜÇLÜ TEKNİK UYUM'),wait=candidates.filter(x=>x.status.includes('BEKLE')),weak=candidates.filter(x=>x.status.includes('ELE'));
+  const pumps=analyzed.filter(x=>String(x.label||'').includes('PUMP')),dumps=analyzed.filter(x=>String(x.label||'').includes('DUMP'));
+  const line=x=>'<div style="padding:9px 0;border-bottom:1px solid #17385b"><b>'+safe(x.symbol)+'</b> <span style="color:'+(x.side==='LONG'?'#00e68a':'#ff7188')+'">'+x.side+'</span> · <b>'+x.quality+'/100</b> · '+safe(x.status)+'<div class="scan-note">'+(x.reasons.length?x.reasons.map(safe).join(' · '):'EMA, MACD, 15dk yön, hacim ve RSI uyumlu')+'</div></div>';
+  const top=candidates.slice(0,6);
+  host.innerHTML='<b>RADAR AI V2 · '+a.length+' parite değerlendirildi</b>'+
+   '<div class="scan-stats"><span>LONG adayı: <b>'+longs.length+'</b></span><span>SHORT adayı: <b>'+shorts.length+'</b></span><span>Güçlü uyum: <b>'+strong.length+'</b></span><span>Bekle/ele: <b>'+(wait.length+weak.length)+'</b></span></div>'+
+   '<p class="scan-note">Karar mantığı: EMA9/21 + MACD + 15dk yön + hacim + RSI. Aşırı hareket ve çelişkili veriler puan düşürür. En yüksek puanlı adaylar:</p>'+
+   (top.length?top.map(line).join(''):'<p class="scan-note">Yönlü aday bulunamadı.</p>')+
+   '<p class="scan-note"><b>PUMP/DUMP:</b> '+pumps.length+' pump adayı · '+dumps.length+' dump adayı. Bunlar ayrıca hacim ve likidite riskiyle incelenmelidir.</p>'+
+   '<p class="scan-note"><b>Filtre notu:</b> '+wait.length+' aday teyit bekliyor, '+weak.length+' aday zayıf bulundu. Tek başına fiyat değişimi veya RSI işlem sinyali değildir.</p>'+
+   '<p class="scan-note">Bu sürüm gerçek bir harici yapay zekâ modeli değildir; canlı tarama verisine uygulanan açıklanabilir kural tabanlı karar destek motorudur. Haber/temel analiz ve vadeli funding/OI verisi henüz dahil değildir. Gerçek emir göndermez.</p>';
+ };
  // Virtual portfolio with local persistence, no exchange orders.
  let paper=JSON.parse(localStorage.getItem('kradar_paper')||'null')||{cash:100000,initial:100000,positions:[],realized:0};function savePaper(){localStorage.setItem('kradar_paper',JSON.stringify(paper));renderPaper()}function renderPaper(){$('paperCash').textContent=fmt(paper.cash,2);$('paperCount').textContent=paper.positions.length;$('paperPnl').textContent=fmt(paper.realized,2)+' USDT';$('paperRows').innerHTML=paper.positions.length?paper.positions.map((x,i)=>'<tr><td>'+x.symbol+'</td><td class="'+(x.side==='LONG'?'up':'down')+'">'+x.side+'</td><td>'+fmt(x.entry,6)+'</td><td>'+fmt(x.qty,6)+'</td><td>'+fmt(x.entry*x.qty,2)+'</td><td><button data-pclose="'+i+'">Pozisyonu kapat</button></td></tr>').join(''):'<tr><td colspan="6">Açık pozisyon yok.</td></tr>';document.querySelectorAll('[data-pclose]').forEach(b=>b.onclick=()=>{let i=+b.dataset.pclose,x=paper.positions[i],exit=Number(prompt(x.symbol+' kapanış fiyatını gir (USDT):',x.entry));if(!(exit>0))return;let pnl=(exit-x.entry)*x.qty*(x.side==='LONG'?1:-1);paper.cash+=x.entry*x.qty+pnl;paper.realized+=pnl;paper.positions.splice(i,1);savePaper()})}renderPaper();$('paperReset').onclick=()=>{let n=+$('paperStart').value;if(!(n>0))return;paper={cash:n,initial:n,positions:[],realized:0};savePaper()};$('paperOpen').onclick=()=>{let symbol=$('paperSymbol').value.trim().toUpperCase(),side=$('paperSide').value,entry=+$('paperEntry').value,qty=+$('paperQty').value,cost=entry*qty;if(!/^[A-Z0-9]{5,20}$/.test(symbol)||entry<=0||qty<=0||cost>paper.cash){alert('Parite, giriş fiyatı, miktar veya sanal bakiye hatalı.');return}paper.cash-=cost;paper.positions.push({symbol,side,entry,qty});savePaper();$('paperEntry').value='';$('paperQty').value=''};
  // Price alarms. Polling runs only while this page remains open.
