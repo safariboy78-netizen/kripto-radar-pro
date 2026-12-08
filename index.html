@@ -310,6 +310,12 @@ button{border-radius:5px;cursor:pointer}button.secondary{background:#2b3139!impo
 </style>
 
 
+<style id="v30-futures-live-flash">
+@keyframes futLiveUpFlash{0%,100%{background:transparent;text-shadow:none}25%,65%{background:rgba(24,217,154,.22);text-shadow:0 0 10px rgba(24,217,154,.95)}}
+@keyframes futLiveDownFlash{0%,100%{background:transparent;text-shadow:none}25%,65%{background:rgba(255,88,120,.22);text-shadow:0 0 10px rgba(255,88,120,.95)}}
+#futRows td.live-flash-up{color:#18d99a!important;animation:futLiveUpFlash .55s ease-out}
+#futRows td.live-flash-down{color:#ff5878!important;animation:futLiveDownFlash .55s ease-out}
+</style>
 <style id="v29-futures-red-green-fix">
 /* Futures tablosunda genel hücre rengi, up/down sınıflarını eziyordu. */
 #futRows td.up,#futRows td.up b,#futRows td.up *{color:#18d99a!important}
@@ -638,7 +644,7 @@ let multiWaitCount=0;const multiWait=setInterval(()=>{if(window.TradingView){cle
 (()=>{
  const $=id=>document.getElementById(id), fmt=(n,d=4)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
  // Futures scanner: Binance USD-M perpetual contracts, separate from Spot.
- let futStop=false,futBusy=false,futLiveSocket=null;const futLastPrice=new Map();function startFuturesLive(){try{if(futLiveSocket)futLiveSocket.close();futLiveSocket=new WebSocket('wss://fstream.binance.com/ws/!ticker@arr');futLiveSocket.onmessage=e=>{let data;try{data=JSON.parse(e.data)}catch(_){return}if(!Array.isArray(data))return;for(const t of data){if(!t.s||!t.c)continue;const now=+t.c,prev=futLastPrice.get(t.s);if(!Number.isFinite(now))continue;futLastPrice.set(t.s,now);const row=document.querySelector('#futRows tr[data-symbol=\"'+t.s+'\"]');if(!row||!Number.isFinite(prev)||prev===now)continue;const cls=now>prev?'up':'down';const symbolCell=row.cells[0],priceCell=row.cells[1];if(symbolCell)symbolCell.className=cls;if(priceCell){priceCell.className=cls;priceCell.textContent=fmt(now,6)}}};futLiveSocket.onclose=()=>{if(futBusy&&!futStop)setTimeout(()=>{if(futBusy&&!futStop)startFuturesLive()},2000)}}catch(_){}}
+ let futStop=false,futBusy=false,futLiveSocket=null;const futLastPrice=new Map();function startFuturesLive(){try{if(futLiveSocket)futLiveSocket.close();futLiveSocket=new WebSocket('wss://fstream.binance.com/ws/!ticker@arr');futLiveSocket.onmessage=e=>{let data;try{data=JSON.parse(e.data)}catch(_){return}if(!Array.isArray(data))return;for(const t of data){if(!t.s||!t.c)continue;const now=+t.c,prev=futLastPrice.get(t.s);if(!Number.isFinite(now))continue;futLastPrice.set(t.s,now);const row=document.querySelector('#futRows tr[data-symbol=\"'+t.s+'\"]');if(!row||!Number.isFinite(prev)||prev===now)continue;const cls=now>prev?'up':'down',flash=now>prev?'live-flash-up':'live-flash-down';const symbolCell=row.cells[0],priceCell=row.cells[1];for(const cell of [symbolCell,priceCell])if(cell){cell.className=cls+' '+flash;cell.style.animation='none';void cell.offsetWidth;cell.style.animation=''}if(priceCell)priceCell.textContent=fmt(now,6)}};futLiveSocket.onclose=()=>{if(futBusy&&!futStop)setTimeout(()=>{if(futBusy&&!futStop)startFuturesLive()},2000)}}catch(_){}}
  async function futJson(path){const bases=['https://fapi.binance.com','https://fapi1.binance.com','https://fapi2.binance.com'];let err;for(const b of bases){try{let r=await fetch(b+path,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}catch(e){err=e}}throw Error(err?.message||'Futures API bağlantısı yok')}
  function avgEma(a,p){let k=2/(p+1),v=a[0];for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
  function calcRsi(a){let g=0,l=0;for(let i=a.length-15;i<a.length;i++){let d=a[i]-a[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}return l===0?100:100-100/(1+g/l)}
