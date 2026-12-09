@@ -1138,7 +1138,7 @@ input,select{accent-color:#20bfff}
  function openDetail(card){
   selected={symbol:card.dataset.symbol,price:+card.dataset.price,change:+card.dataset.change,volume:+card.dataset.volume};
   document.getElementById('coinDetailTitle').textContent=selected.symbol;
-  content.innerHTML='<div class="coin-detail-grid"><div class="coin-detail-stat"><small>Canlı fiyat</small><b>'+fmt(selected.price)+' USDT</b></div><div class="coin-detail-stat"><small>24 saat değişim</small><b class="'+(selected.change>=0?'up':'down')+'">'+(selected.change>=0?'+':'')+fmt(selected.change,2)+'%</b></div><div class="coin-detail-stat"><small>24 saat hacim</small><b>'+fmt(selected.volume,0)+' USDT</b></div><div class="coin-detail-stat"><small>Piyasa</small><b>Binance Spot</b></div></div><p class="scan-note">Fiyat ve hacim Binance'in herkese açık Spot ticker verisinden alınır. Bu ekran yatırım tavsiyesi veya emir onayı değildir.</p>';
+  content.innerHTML='<div class="coin-detail-grid"><div class="coin-detail-stat"><small>Canlı fiyat</small><b>'+fmt(selected.price)+' USDT</b></div><div class="coin-detail-stat"><small>24 saat değişim</small><b class="'+(selected.change>=0?'up':'down')+'">'+(selected.change>=0?'+':'')+fmt(selected.change,2)+'%</b></div><div class="coin-detail-stat"><small>24 saat hacim</small><b>'+fmt(selected.volume,0)+' USDT</b></div><div class="coin-detail-stat"><small>Piyasa</small><b>Binance Spot</b></div></div><p class="scan-note">Fiyat ve hacim Binance tarafından sunulan herkese açık Spot ticker verisinden alınır. Bu ekran yatırım tavsiyesi veya emir onayı değildir.</p>';
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');
  }
  function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
