@@ -309,13 +309,74 @@ button{border-radius:5px;cursor:pointer}button.secondary{background:#2b3139!impo
 @media(max-width:650px){.home-bot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-bot-tile:last-child{grid-column:1/-1}.home-bot-art{height:54px}.home-bot-heading{align-items:flex-start}.home-bot-open{width:100%}}
 </style>
 
+<style id="rdr-first-reference-dashboard">
+:root{--bg:#030817;--panel:#071426;--panel2:#0b1c34;--line:#244b79;--blue:#168cff;--cyan:#00d7ff;--purple:#a855f7;--green:#00ee91;--red:#ff496b;--muted:#9bb2d1;--text:#f1f7ff}
+body{background:radial-gradient(ellipse at 48% -20%,#102d59 0,#050d1d 42%,#020611 85%);color:#f1f7ff}
+.rdr-header{height:88px;display:grid;grid-template-columns:minmax(290px,1.2fr) minmax(220px,.8fr) minmax(260px,.9fr);gap:18px;padding:8px 22px;background:linear-gradient(100deg,#030817f5,#08152bf5);border-bottom:1px solid #2166a0;box-shadow:0 4px 28px #007dff24}
+.rdr-header .brand{font-size:clamp(17px,1.7vw,25px);letter-spacing:.4px}
+.rdr-header .logo{width:64px;height:64px;border-radius:50%;font-size:21px;background:radial-gradient(circle,#0d3159 0,#050d20 68%);border:2px solid #00d7ff;box-shadow:0 0 12px #00d7ff,0 0 32px #235bff88,inset 0 0 18px #00d7ff55}
+.rdr-header .brand span{color:#b45cff;text-shadow:0 0 14px #a855f7}
+.rdr-header .tag{font-size:10px;letter-spacing:.3px;color:#d2e4ff}
+.rdr-live-banner{justify-self:center;display:flex;align-items:center;gap:12px;padding:9px 24px;border:1px solid #00d98b;border-radius:12px;background:linear-gradient(110deg,#042a27,#071b2d);box-shadow:0 0 18px #00db8b33,inset 0 0 18px #00d98b12;min-width:220px}
+.rdr-radar-icon{font-size:31px;color:#00f39a;text-shadow:0 0 12px #00e995}
+.rdr-live-banner b{display:block;color:#36ff9d;font-size:17px;letter-spacing:.5px;text-shadow:0 0 10px #00ed8b}
+.rdr-live-banner small{display:block;color:#b6d4d7;font-size:10px;margin-top:3px}
+.rdr-header .header-right{justify-content:flex-end;gap:14px;font-size:11px}
+.rdr-pro-crown{font-size:25px;color:#ffc247;text-shadow:0 0 12px #ffb400;display:flex;flex-direction:column;align-items:center;line-height:18px}
+.rdr-pro-crown small{font-size:9px;background:#ffb000;color:#251600;padding:1px 5px;border-radius:4px;font-weight:900}
+.layout{grid-template-columns:195px minmax(0,1fr);min-height:calc(100vh - 88px)}
+aside{padding:15px 10px;background:linear-gradient(180deg,#050e20,#07152b);border-right:1px solid #1d4d80;box-shadow:5px 0 22px #00152b66}
+.nav{padding:12px 12px;margin:4px 0;border:1px solid transparent;border-radius:9px;font-size:13px;color:#d2e4fa}
+.nav.active,.nav:hover{background:linear-gradient(100deg,#075bbf,#142f82);border-color:#238cff;box-shadow:0 0 16px #168cff77, inset 0 0 14px #00cfff20}
+main{padding:13px 14px 28px;max-width:1900px}
+.home-welcome{padding:11px 16px!important;margin-bottom:10px!important;border-color:#235b91!important;background:linear-gradient(100deg,#071b34,#0b1731 62%,#1b1040)!important;box-shadow:0 0 18px #007bff20!important}
+.home-welcome>div:first-child>div:nth-child(2){font-size:clamp(17px,1.7vw,23px)!important}
+.home-welcome .home-bot-launcher{display:none!important}
+.ticker{grid-template-columns:repeat(7,minmax(105px,1fr));gap:6px;margin-bottom:10px}
+.tick,.card,.scan-wrap,.module-card{background:linear-gradient(145deg,#091a32,#050e1d);border:1px solid #245184;border-radius:11px;box-shadow:0 0 12px #0059b522,inset 0 0 14px #0a3b6b14}
+.tick{padding:9px 11px;text-align:center;position:relative;overflow:hidden}
+.tick:after,.card:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px #65baff0a}
+.tick strong{font-size:16px;color:#fff}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.grid4 .card{padding:10px 13px;min-height:86px}
+.metric{font-size:21px;text-shadow:0 0 12px #138dff55}
+.metric-label{font-size:11px;color:#c3d8f4}
+#marketHeatmap{margin-bottom:10px!important}
+.section-title{color:#eaf5ff;letter-spacing:.15px}
+.pill{background:#102c4b;color:#80dcff;border-color:#2873ad}
+.grid-main{grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:10px;margin-top:10px}
+main[data-current-page="home"] .grid-main{grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);margin-top:10px}
+main[data-current-page="home"] .grid-main>.card:not(#tradingViewModule){display:block!important}
+#tradingViewModule{border-color:#2869a5;box-shadow:0 0 20px #007bff26}
+#tradingViewModule .chartbox{height:440px!important;min-height:330px!important;border-color:#23609a;box-shadow:inset 0 0 25px #006dff12}
+.longshort{grid-template-columns:1fr;gap:9px}
+.ls{min-height:145px;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(140deg,#06291f,#071a29);border:1px solid #00c981;box-shadow:0 0 18px #00d98b20}
+.ls:nth-child(2){background:linear-gradient(140deg,#35101e,#101222);border-color:#e63d60;box-shadow:0 0 18px #ff315520}
+.ls strong{font-size:23px}
+.bar{margin:8px 0}
+#signalFeedRows .feed-item{padding:9px 0}
+.bottom{grid-template-columns:1fr 1.2fr 1fr;gap:9px;margin-top:10px}
+.bottom>.card{min-width:0}
+#portfolioModule{margin-top:10px;border-color:#2466a2}
+#portfolioModule .scan-stats{gap:18px}
+.scan-wrap,.module-card{padding:12px}
+button{transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.18)}
+#heatGrid.coin-list{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#heatGrid.coin-list .heat-cell.coin-action-card{background:linear-gradient(145deg,#0b213a,#071426)!important;border-color:#1b4b78!important}
+#heatGrid .coin-actions button{box-shadow:0 0 8px #087dff22}
+#coinDetailModal .coin-detail-dialog{box-shadow:0 0 35px #168cff55}
+@media(max-width:1200px){.rdr-header{grid-template-columns:1fr auto}.rdr-live-banner{display:none}.grid-main{grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr)}.bottom{grid-template-columns:1fr 1fr}.bottom>:last-child{grid-column:1/-1}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:flex;overflow-x:auto;gap:4px;padding:7px}.nav{white-space:nowrap}.rdr-header{grid-template-columns:1fr auto;height:74px}.rdr-header .logo{width:48px;height:48px}.grid-main,main[data-current-page="home"] .grid-main{grid-template-columns:1fr}.longshort{grid-template-columns:1fr 1fr}.ls{min-height:125px}.bottom{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.rdr-header{height:64px;display:flex;padding:5px 9px;gap:6px}.rdr-header .brand{font-size:14px;gap:7px}.rdr-header .logo{width:40px;height:40px;font-size:13px}.rdr-header .tag{font-size:7px}.rdr-header .header-right{gap:7px;font-size:9px}.rdr-pro-crown{display:none}.layout{display:block}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.ticker{grid-template-columns:repeat(7,120px)}main{padding:8px 7px 18px}.home-welcome{padding:9px 11px!important}.grid-main,main[data-current-page="home"] .grid-main{grid-template-columns:1fr}.longshort{grid-template-columns:1fr 1fr}.ls{padding:10px;min-height:125px}.ls strong{font-size:19px}#tradingViewModule .chartbox{height:290px!important}.bottom{grid-template-columns:1fr}.bottom>:last-child{grid-column:auto}#heatGrid.coin-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
 </head>
 <body>
 <nav class="paribu-nav" aria-label="Hızlı menü">
  <button data-go="spot">Kripto Al/Sat</button><button data-go="markets">Piyasalar</button><button data-go="bist">Hisse</button><button data-go="portfolio">Getiri</button><button data-go="bots">BOTLAR</button><button data-go="home">GM</button><button data-go="pump">Keşfet</button><a class="support-link" href="https://t.me/BorsaKriptoRadar2026_bot" target="_blank" rel="noopener noreferrer">Destek / Telegram ↗</a>
  <a class="telegram-quick" href="https://t.me/BorsaKriptoRadar2026_bot" target="_blank" rel="noopener noreferrer">✈ Telegram Bot</a>
 </nav>
-<header><div class="brand"><div class="logo">RDR</div><div>KRİPTO RADAR <span>PRO</span><div class="tag">AKILLI PİYASA • ERKEN SİNYAL • RADAR</div></div></div><div class="header-right"><span id="conn" class="live">● Binance bağlantısı kuruluyor</span><span id="clock">--:--:--</span><span class="hide">RDR AI · Hazırlık</span></div></header>
+<header class="rdr-header"><div class="brand"><div class="logo">RDR</div><div>KRİPTO RADAR <span>PRO</span><div class="tag">AKILLI ANALİZ　•　GÜÇLÜ SİNYAL　•　KAZANÇ ODAKLI</div></div></div><div class="rdr-live-banner"><span class="rdr-radar-icon">◉</span><div><b>RADAR AKTİF</b><small>Piyasayı anlık takip ediyoruz...</small></div></div><div class="header-right"><span id="conn" class="live">● Binance bağlantısı kuruluyor</span><span id="clock">--:--:--</span><span class="rdr-pro-crown">♛ <small>PRO</small></span></div></header>
 
 <div class="layout">
 <aside>
@@ -514,7 +575,7 @@ setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocal
  async function json(path){let last;for(let n=0;n<apiBases.length;n++){let base=apiBases[(apiIndex+n)%apiBases.length];try{let res=await fetch(base+path,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);apiIndex=(apiIndex+n)%apiBases.length;return await res.json()}catch(e){last=e}}throw Error('Binance API erişilemiyor: '+(last?.message||'bağlantı/CORS'));}
  async function loadSymbols(){ $('scanState').textContent='Binance pariteleri alınıyor…'; const [info,tickers]=await Promise.all([json('/api/v3/exchangeInfo'),json('/api/v3/ticker/24hr')]);const t=new Map(tickers.map(x=>[x.symbol,x]));symbols=info.symbols.filter(x=>x.status==='TRADING'&&x.quoteAsset==='USDT'&&x.isSpotTradingAllowed!==false&&!/(UP|DOWN|BULL|BEAR)USDT$/.test(x.symbol)).map(x=>({symbol:x.symbol,t:t.get(x.symbol)})).filter(x=>x.t);$('pairCount').textContent=symbols.length;$('scanState').textContent='Parite listesi hazır · '+symbols.length;renderHeatmap();return symbols}
  let heatPage=0;const HEAT_PAGE_SIZE=100;
- function renderHeatmap(){if(!symbols.length){$('heatGrid').innerHTML='<div class="scan-note">Coin verisi yükleniyor…</div>'; $('heatCount').textContent='0 / 0 coin'; $('heatPage').textContent='1 / 1'; return}let list=[...symbols].filter(x=>x.t&&+x.t.quoteVolume>0);const q=($('heatSearch')?.value||'').trim().toUpperCase();const filter=$('heatFilter')?.value||'all';const sort=$('heatSort')?.value||'volume';if(q)list=list.filter(x=>x.symbol.includes(q.endsWith('USDT')?q:q+'USDT')||x.symbol.includes(q));if(filter==='up')list=list.filter(x=>+x.t.priceChangePercent>0);if(filter==='down')list=list.filter(x=>+x.t.priceChangePercent<0);list.sort((a,b)=>sort==='change'?+b.t.priceChangePercent-+a.t.priceChangePercent:sort==='changeAbs'?Math.abs(+b.t.priceChangePercent)-Math.abs(+a.t.priceChangePercent):+b.t.quoteVolume-+a.t.quoteVolume);const total=list.length;const pages=Math.max(1,Math.ceil(total/HEAT_PAGE_SIZE));heatPage=Math.min(heatPage,pages-1);const shown=list.slice(heatPage*HEAT_PAGE_SIZE,(heatPage+1)*HEAT_PAGE_SIZE);const heatMode=$('heatGrid').classList.contains('heatmap-view');$('heatGrid').innerHTML=shown.length?shown.map(x=>{let c=+x.t.priceChangePercent,vol=+x.t.quoteVolume;let intensity=Math.min(0.88,0.18+Math.abs(c)/18);let bg=c>=0?`rgba(0,190,120,${intensity})`:`rgba(230,55,80,${intensity})`;let signal=allResults.find(r=>r.symbol===x.symbol);let tag=signal?signal.label:'İZLEMEDE';let price=fmt(+x.t.lastPrice,8);return `<div class="heat-cell" style="${heatMode?'background:'+bg:''}" title="${x.symbol} · 24s hacim ${fmt(vol,0)} USDT"><b>${x.symbol.replace('USDT','')}</b><small style="color:${c>=0?'#00e6a0':'#ff6b82'}">${c>=0?'+':''}${fmt(c,2)}%</small><div class="coin-meta"><strong class="coin-price ${c>=0?'up':'down'}">${fmt(+x.t.lastPrice,8)} USDT</strong><span>24s hacim ${fmt(vol,0)}</span><span>${tag}</span></div></div>`}).join(''):'<div class="scan-note">Bu filtrede coin bulunamadı.</div>';$('heatCount').textContent=total+' coin · '+shown.length+' gösteriliyor';$('heatPage').textContent=(heatPage+1)+' / '+pages;$('heatPrev').disabled=heatPage===0;$('heatNext').disabled=heatPage>=pages-1;$('heatState').textContent='CANLI · '+symbols.filter(x=>x.t&&+x.t.quoteVolume>0).length+' coin';$('topHeatValue').textContent=symbols.length+' coin';$('topHeatState').textContent='Binance Spot USDT · canlı ticker'}
+ function renderHeatmap(){if(!symbols.length){$('heatGrid').innerHTML='<div class="scan-note">Coin verisi yükleniyor…</div>'; $('heatCount').textContent='0 / 0 coin'; $('heatPage').textContent='1 / 1'; return}let list=[...symbols].filter(x=>x.t&&+x.t.quoteVolume>0);const q=($('heatSearch')?.value||'').trim().toUpperCase();const filter=$('heatFilter')?.value||'all';const sort=$('heatSort')?.value||'volume';if(q)list=list.filter(x=>x.symbol.includes(q.endsWith('USDT')?q:q+'USDT')||x.symbol.includes(q));if(filter==='up')list=list.filter(x=>+x.t.priceChangePercent>0);if(filter==='down')list=list.filter(x=>+x.t.priceChangePercent<0);list.sort((a,b)=>sort==='change'?+b.t.priceChangePercent-+a.t.priceChangePercent:sort==='changeAbs'?Math.abs(+b.t.priceChangePercent)-Math.abs(+a.t.priceChangePercent):+b.t.quoteVolume-+a.t.quoteVolume);const total=list.length;const pages=Math.max(1,Math.ceil(total/HEAT_PAGE_SIZE));heatPage=Math.min(heatPage,pages-1);const shown=list.slice(heatPage*HEAT_PAGE_SIZE,(heatPage+1)*HEAT_PAGE_SIZE);const heatMode=$('heatGrid').classList.contains('heatmap-view');$('heatGrid').innerHTML=shown.length?shown.map(x=>{let c=+x.t.priceChangePercent,vol=+x.t.quoteVolume;let intensity=Math.min(0.88,0.18+Math.abs(c)/18);let bg=c>=0?`rgba(0,190,120,${intensity})`:`rgba(230,55,80,${intensity})`;let signal=allResults.find(r=>r.symbol===x.symbol);let tag=signal?signal.label:'İZLEMEDE';let price=fmt(+x.t.lastPrice,8);return `<div class="heat-cell coin-action-card" data-symbol="${x.symbol}" data-price="${+x.t.lastPrice}" data-change="${c}" data-volume="${vol}" style="${heatMode?'background:'+bg:''}" title="${x.symbol} · 24s hacim ${fmt(vol,0)} USDT"><b>${x.symbol.replace('USDT','')}</b><small style="color:${c>=0?'#00e6a0':'#ff6b82'}">${c>=0?'+':''}${fmt(c,2)}%</small><div class="coin-meta"><strong class="coin-price ${c>=0?'up':'down'}">${fmt(+x.t.lastPrice,8)} USDT</strong><span>24s hacim ${fmt(vol,0)} USDT</span><span>${tag}</span><div class="coin-actions"><button type="button" data-paper-trade="BUY" data-symbol="${x.symbol}" data-price="${+x.t.lastPrice}">AL</button><button type="button" class="sell" data-paper-trade="SELL" data-symbol="${x.symbol}" data-price="${+x.t.lastPrice}">SAT</button><button type="button" class="chart" data-coin-chart="${x.symbol}">GRAFİK</button><button type="button" class="detail" data-coin-detail>DETAY</button></div></div></div>`}).join(''):'<div class="scan-note">Bu filtrede coin bulunamadı.</div>';$('heatCount').textContent=total+' coin · '+shown.length+' gösteriliyor';$('heatPage').textContent=(heatPage+1)+' / '+pages;$('heatPrev').disabled=heatPage===0;$('heatNext').disabled=heatPage>=pages-1;$('heatState').textContent='CANLI · '+symbols.filter(x=>x.t&&+x.t.quoteVolume>0).length+' coin';$('topHeatValue').textContent=symbols.length+' coin';$('topHeatState').textContent='Binance Spot USDT · canlı ticker'}
  function updateTopSignals(){let p=allResults.filter(x=>x.label.includes('PUMP')).length,d=allResults.filter(x=>x.label.includes('DUMP')).length;$('topPumpValue').textContent=p+' / '+d;$('topPumpState').textContent='PUMP / DUMP · '+allResults.length+' coin tarandı'}
  async function scanLiquidations(){const btn=$('liqScan');btn.disabled=true;$('topLiqState').textContent='Binance Futures son likidasyonları alınıyor…';$('topLiqValue').textContent='…';try{const pairs=['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT','DOGEUSDT','ADAUSDT','TRUMPUSDT'];let all=[];for(let i=0;i<pairs.length;i+=4){const batch=await Promise.all(pairs.slice(i,i+4).map(async symbol=>{try{let a=await json('/fapi/v1/forceOrders?symbol='+symbol+'&limit=100');return Array.isArray(a)?a:[]}catch(e){return []}}));all.push(...batch.flat());}const cutoff=Date.now()-24*60*60*1000;all=all.filter(x=>+x.time>=cutoff);let usd=all.reduce((n,x)=>n+(+(x.avgPrice||x.price)*+(x.executedQty||x.origQty)),0);$('topLiqValue').textContent=fmt(usd,0)+' USDT';$('topLiqState').textContent=all.length+' emir · 8 büyük parite · son 24s örneklem';}catch(e){$('topLiqValue').textContent='—';$('topLiqState').textContent='Veri alınamadı: '+e.message}finally{btn.disabled=false}}
  $('liqScan').addEventListener('click',scanLiquidations);
@@ -656,7 +717,7 @@ let multiWaitCount=0;const multiWait=setInterval(()=>{if(window.TradingView){cle
 (()=>{
  const main=document.querySelector('main'); if(!main)return;
  const groups={
-  home:['.home-welcome','#ticker','.grid4','#marketHeatmap','.grid-main'],
+  home:['.home-welcome','#ticker','.grid4','#marketHeatmap','.grid-main','.bottom','#portfolioModule'],
   spot:['#ticker','#marketHeatmap','#allBinanceScanner'],
   futures:['#ticker','#futuresModule'],
   bots:['#botCenterModule'],
@@ -861,4 +922,298 @@ let multiWaitCount=0;const multiWait=setInterval(()=>{if(window.TradingView){cle
 </script>
 
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+
+<style id="v27-premium-radar-skin">
+/* V27 — Premium dark terminal visual layer. Presentation only; no trading logic changed. */
+:root{
+ --bg:#050914;--panel:#0a1424;--panel2:#0d1d33;--line:#1a3656;
+ --blue:#258bff;--cyan:#12d9f5;--purple:#8b5cf6;--green:#18d99a;
+ --red:#ff5878;--yellow:#ffc857;--muted:#91a8c4;--text:#edf5ff;
+}
+html{background:#050914;color-scheme:dark}
+body{
+ background:radial-gradient(ellipse at 50% -24%,#102c50 0,transparent 48%),#050914!important;
+ color:var(--text)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+header{
+ position:sticky;top:0;z-index:30;height:68px!important;
+ background:rgba(4,11,23,.94)!important;border-bottom:1px solid #1a3a5e!important;
+ box-shadow:0 8px 26px #0004;backdrop-filter:blur(16px);
+}
+.brand{font-size:19px!important;letter-spacing:.35px}
+.logo{
+ background:linear-gradient(145deg,#102d4c,#071326)!important;
+ border:1px solid #16d9f5!important;color:#dffaff!important;
+ border-radius:12px!important;box-shadow:0 0 22px #168cff3b,inset 0 0 15px #12d9f52a!important;
+}
+.brand span{color:#16d9f5!important}
+.tag{color:#7896b8!important;letter-spacing:1.1px}
+.header-right{font-size:11px;gap:14px}
+.paribu-nav{
+ position:sticky;top:68px;z-index:25;
+ background:rgba(7,17,32,.94)!important;border-bottom:1px solid #173655!important;
+ padding:8px 18px!important;backdrop-filter:blur(14px);
+}
+.paribu-nav button,.paribu-nav a{
+ background:#0d1d32!important;border:1px solid #203e60!important;
+ color:#bcd2eb!important;border-radius:8px!important;
+}
+.paribu-nav button:hover,.paribu-nav a:hover{
+ background:#112b49!important;border-color:#268cff!important;color:#fff!important;
+}
+.paribu-nav .telegram-quick{
+ background:linear-gradient(100deg,#0878d1,#4d43b8)!important;
+ border-color:#398fe2!important;color:#fff!important;
+}
+.layout{grid-template-columns:204px minmax(0,1fr)!important;background:transparent!important}
+aside{
+ top:68px!important;height:calc(100vh - 68px)!important;
+ background:rgba(6,15,29,.96)!important;border-right:1px solid #173655!important;
+ padding:18px 11px!important;
+}
+aside:before{color:#6686a8!important;letter-spacing:1.6px}
+.nav{
+ color:#a9bfd9!important;border:1px solid transparent!important;
+ border-radius:9px!important;padding:11px 12px!important;margin:4px 0!important;
+}
+.nav.active,.nav:hover{
+ color:#fff!important;background:linear-gradient(100deg,#0c3156,#111d3e)!important;
+ border-color:#1b5a8b!important;box-shadow:inset 3px 0 0 var(--cyan)!important;
+}
+main{padding:17px clamp(12px,1.6vw,25px) 30px!important;gap:12px!important;max-width:1900px!important}
+.home-welcome{
+ background:linear-gradient(112deg,#0a2038 0%,#0b172c 58%,#171538 100%)!important;
+ border:1px solid #1d4b73!important;border-radius:13px!important;
+ box-shadow:inset 0 1px #ffffff0b,0 12px 28px #0003!important;
+}
+.home-welcome div[style*="letter-spacing:2px"]{color:#16d9f5!important}
+.home-welcome button{border-radius:8px!important}
+.ticker{gap:8px!important}
+.tick,.grid4 .card,.card,.scan-wrap,.module-card{
+ background:linear-gradient(150deg,#0b1a2e,#071322)!important;
+ border:1px solid #193958!important;border-radius:11px!important;
+ box-shadow:0 8px 22px #0002!important;
+}
+.tick{padding:11px 12px!important;min-width:118px}
+.tick b{color:#9db9d8!important;font-size:11px}
+.tick strong{font-size:16px!important;color:#f0f7ff!important}
+.grid4{gap:9px!important}
+.grid4 .card{padding:13px!important;min-height:100px}
+.metric{font-size:23px!important;letter-spacing:-.35px;color:#f2f7ff}
+.metric-label{color:#9bb4d1!important}
+.section-title{color:#eaf4ff!important;font-size:14px!important;font-weight:850}
+.pill{
+ background:#102a46!important;color:#80dfff!important;
+ border:1px solid #20527b!important;border-radius:20px!important;
+}
+.chartbox{background:#050d19!important;border:1px solid #1a3c60!important;border-radius:10px!important}
+.chart-head{align-items:center}
+.longshort .ls{background:#081629!important;border:1px solid #1b3b5b!important;border-radius:9px!important}
+.bar{background:#512235!important}.bar span{background:linear-gradient(90deg,#0caa79,#18e5a3)!important}
+.feed-item{border-color:#1a3551!important}
+.feed-item p,.scan-note{color:#91a9c6!important}
+.scan-wrap,.module-card{padding:15px!important}
+.scan-controls button,.module-card button,.multi-toolbar button{
+ background:linear-gradient(100deg,#0879d7,#3158c9)!important;
+ border:1px solid #368de3!important;color:#fff!important;border-radius:8px!important;
+}
+.scan-controls button.secondary,.module-card button.secondary{
+ background:#10243b!important;border:1px solid #294968!important;color:#c7ddf5!important;
+}
+input,select,.multi-toolbar input,.multi-toolbar select{
+ background:#071426!important;color:#e9f3ff!important;
+ border:1px solid #294968!important;border-radius:7px!important;
+}
+input:focus,select:focus{outline:1px solid #12d9f5!important;box-shadow:0 0 0 3px #12d9f51c!important}
+#marketHeatmap .coin-view-actions button{
+ background:#10243b!important;border:1px solid #294968!important;color:#c7ddf5!important;
+ border-radius:7px!important;
+}
+#marketHeatmap .coin-view-actions button.active,#toggleCoinPanel{
+ background:linear-gradient(100deg,#0879d7,#4c42bd)!important;
+ border-color:#398fe2!important;color:#fff!important;
+}
+#heatGrid.coin-list .heat-cell{
+ background:linear-gradient(145deg,#10243a,#0a1728)!important;
+ border:1px solid #1d3d5c!important;border-radius:8px!important;
+}
+#heatGrid.coin-list .heat-cell b{color:#eff7ff!important}
+#heatGrid.coin-list .heat-cell .coin-meta{color:#8fa9c7!important}
+.scan-table th,.module-table th{background:#10233a!important;color:#91b5d8!important}
+.scan-table td,.module-table td{border-color:#1a3551!important;color:#dce9f8!important}
+.scan-table tr:hover,.module-table tr:hover{background:#10243b!important}
+.notice{background:#211b11!important;border-color:#6b5223!important;color:#f3d99b!important}
+.status{border-color:#1a3656!important;color:#819bb8!important}
+/* Home bot tiles */
+.home-bot-launcher{border-color:#1c3c5c!important}
+.home-bot-heading b{color:#eff7ff!important}
+.home-bot-tile{
+ background:linear-gradient(150deg,#11243b,#091629)!important;
+ border:1px solid #234765!important;border-radius:10px!important;
+}
+.home-bot-tile:hover{border-color:#20bfff!important;box-shadow:0 8px 20px #087bff20}
+.home-bot-art{border:1px solid #244e73;background:radial-gradient(circle at 50% 55%,#1b4167,#0b182a 72%)!important}
+.home-bot-open{background:linear-gradient(100deg,#0879d7,#5140b8)!important;border-color:#398fe2!important}
+/* Bot center: clearer hierarchy and consistent five-card layout */
+#botCenterModule .bot-masterbar{
+ background:linear-gradient(110deg,#0d2037,#111a32)!important;
+ border:1px solid #244768!important;border-radius:10px!important;
+}
+#botCenterModule .bot-stopall{
+ background:#3a1826!important;border-color:#87334c!important;color:#ff9bad!important;
+}
+#botCenterModule .bot-safety{color:#ffd36b!important}
+#botCenterModule .bot-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:11px!important}
+#botCenterModule .bot-card{
+ background:linear-gradient(155deg,#0e2036,#091526)!important;
+ border:1px solid #1c3d5d!important;border-radius:11px!important;
+ transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+#botCenterModule .bot-card:hover{border-color:#2786c9!important;transform:translateY(-2px);box-shadow:0 10px 24px #0004!important}
+#botCenterModule .bot-card-wide{grid-column:auto!important}
+#botCenterModule .bot-icon{background:#102e4a!important;color:#19d9f5!important;border:1px solid #24577d}
+#botCenterModule .bot-state{background:#111f30;color:#9fb4ca;border-color:#35516d}
+#botCenterModule .bot-card.is-on{background:linear-gradient(145deg,#102d2b,#0b1c25)!important;border-color:#1aa87e!important}
+#botCenterModule .bot-card.is-on .bot-state{color:#37e6ad;border-color:#168d6c}
+#botCenterModule .bot-card.is-on .bot-toggle{background:#103e35;border-color:#168d6c;color:#6cf0c1}
+#botCenterModule .bot-toggle{background:#10243b;border-color:#31516e;border-radius:8px}
+#botCenterModule .bot-footnote{background:#211b11;border-color:#665020;color:#f0d99e;border-radius:8px}
+#botCenterModule .bot-modebar select{min-height:38px}
+#portfolioModule .scan-stats{display:flex;gap:12px;flex-wrap:wrap}
+#portfolioModule .scan-stats span{padding:9px 11px;background:#0d2035;border:1px solid #1b3c5b;border-radius:8px}
+#multiChartModule .multi-chart-card{background:#071322;border-color:#1b3b5a;border-radius:9px}
+#multiChartModule .multi-chart-title{background:#10233a;color:#dcecff}
+@media(max-width:1050px){
+ .layout{grid-template-columns:1fr!important}
+ aside{position:sticky!important;top:68px!important;height:auto!important;display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;z-index:24;padding:8px 10px!important}
+ aside:before{display:none!important}.nav{white-space:nowrap;flex:0 0 auto;margin:0 3px!important}
+ #botCenterModule .bot-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:650px){
+ header{height:62px!important;padding:0 10px!important}
+ .paribu-nav{top:62px!important;position:sticky!important;overflow-x:auto;flex-wrap:nowrap;padding:6px 8px!important}
+ .paribu-nav button,.paribu-nav a{flex:0 0 auto;font-size:10px;padding:8px 9px!important}
+ .layout{min-height:calc(100dvh - 62px)}
+ aside{top:62px!important}
+ .brand{font-size:14px!important;gap:7px}.logo{width:35px;height:35px;font-size:11px}
+ .tag{font-size:8px!important}
+ main{padding:10px 8px 18px!important}
+ .home-welcome{padding:14px!important}
+ .ticker{grid-template-columns:repeat(7,132px)!important;overflow-x:auto}
+ .grid4{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .grid4 .card{padding:10px!important;min-height:90px}
+ .metric{font-size:19px!important}
+ .chartbox{height:250px!important}
+ .card,.scan-wrap,.module-card{padding:11px!important}
+ #botCenterModule .bot-grid{grid-template-columns:1fr!important}
+ #botCenterModule .bot-card-wide{grid-column:auto!important}
+ .home-bot-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .home-bot-tile:last-child{grid-column:1/-1}
+ .multi-chart{height:260px!important}
+ .scan-table-scroll{max-height:380px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+
+
+<style id="v28-dashboard-finish">
+/* V28 — ana ekranı gerçek terminal düzenine yaklaştırır; mevcut motorlara dokunmaz */
+:root{--rdr-accent:#22c7ff;--rdr-glow:rgba(34,199,255,.16)}
+body{background:radial-gradient(ellipse at 52% -24%,#153b69 0,#071426 42%,#030812 100%)!important}
+header{box-shadow:0 8px 26px #0004!important}
+.brand .logo{background:linear-gradient(145deg,#102f51,#071426)!important;border-radius:12px!important}
+.paribu-nav{background:rgba(5,14,27,.96)!important;backdrop-filter:blur(16px);border-bottom-color:#1b4269!important}
+.paribu-nav button,.paribu-nav a{border-radius:9px!important;transition:all .18s ease}
+.paribu-nav button:focus-visible,.paribu-nav a:focus-visible,.nav:focus-visible{outline:2px solid var(--rdr-accent);outline-offset:2px}
+.home-welcome{position:relative;overflow:hidden}
+.home-welcome:after{content:"";position:absolute;width:310px;height:310px;right:-115px;top:-180px;border:1px solid #35c9ff35;border-radius:50%;box-shadow:0 0 0 24px #35c9ff09,0 0 0 52px #35c9ff07;pointer-events:none}
+.home-welcome>div{position:relative;z-index:1}
+.home-bot-launcher{width:100%;padding:14px;border:1px solid #214a70;border-radius:13px;background:linear-gradient(145deg,#0a1b30,#091426)}
+.home-bot-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.home-bot-heading small{display:block;color:#8da9c8;font-size:11px;margin-top:4px}
+.home-bot-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.home-bot-tile{min-width:0;padding:12px 9px!important;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px}
+.home-bot-tile b{font-size:12px;line-height:1.35}
+.home-bot-tile small{font-size:10px;line-height:1.45;color:#91a9c5}
+.home-bot-art{width:38px;height:38px;border-radius:11px!important;display:grid;place-items:center;font-size:20px}
+.ticker{scrollbar-width:thin;scrollbar-color:#24527a transparent}
+.tick{position:relative;overflow:hidden;min-height:86px}
+.tick:after{content:"";position:absolute;right:-22px;bottom:-34px;width:82px;height:82px;border-radius:50%;background:var(--rdr-glow);filter:blur(8px)}
+.tick b{letter-spacing:.35px}
+.grid4 .card{position:relative;overflow:hidden}
+.grid4 .card:after{content:"";position:absolute;right:-25px;top:-28px;width:88px;height:88px;border-radius:50%;background:#168cff12;pointer-events:none}
+.section-title{gap:10px;flex-wrap:wrap}
+.scan-wrap,.module-card,.card{backdrop-filter:blur(8px)}
+button{font-weight:750}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+input,select{accent-color:#20bfff}
+#marketHeatmap,#allBinanceScanner,#liquidityRadar,#multiChartModule{scroll-margin-top:92px}
+#heatGrid.coin-list .heat-cell{transition:border-color .15s,background .15s,transform .15s}
+#heatGrid.coin-list .heat-cell:hover{border-color:#25bfff!important;background:#102944!important;transform:translateY(-1px)}
+.scan-table tr{transition:background .12s}
+.scan-table td{font-variant-numeric:tabular-nums}
+#botCenterModule .bot-grid{align-items:stretch}
+#botCenterModule .bot-card{min-width:0}
+@media(max-width:1050px){.home-bot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ .home-bot-launcher{padding:10px}
+ .home-bot-heading{align-items:flex-start;flex-direction:column}
+ .home-bot-heading button{width:100%}
+ .home-bot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-bot-tile{min-height:132px}
+ .home-welcome:after{opacity:.45}
+ .ticker .tick{min-height:78px}
+ #marketHeatmap,#allBinanceScanner,#liquidityRadar,#multiChartModule{scroll-margin-top:72px}
+}
+</style>
+
+<style id="v29-coin-actions">
+#heatGrid.coin-list .heat-cell.coin-action-card{grid-template-columns:minmax(0,1fr) auto;align-items:start;cursor:pointer;min-height:118px}
+#heatGrid.coin-list .heat-cell .coin-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:5px}
+#heatGrid .coin-actions button{border:1px solid #1bbd86;background:#075b42;color:#fff;border-radius:6px;padding:6px 3px;font-size:10px;font-weight:900;cursor:pointer;min-width:0}
+#heatGrid .coin-actions button.sell{background:#70283a;border-color:#e85c79}
+#heatGrid .coin-actions button.chart{background:#124b83;border-color:#328bd3}
+#heatGrid .coin-actions button.detail{background:#34245f;border-color:#7955c7}
+#heatGrid.heatmap-view .coin-actions{display:none}
+#coinDetailModal{display:none;position:fixed;inset:0;z-index:10001;background:#020812df;backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:16px}
+#coinDetailModal.open{display:flex}
+.coin-detail-dialog{width:min(420px,100%);background:linear-gradient(150deg,#102744,#071426);border:1px solid #2676b9;border-radius:15px;padding:18px;color:#eaf4ff;box-shadow:0 20px 70px #000b}
+.coin-detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.coin-detail-head h2{margin:0;font-size:22px}
+.coin-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.coin-detail-stat{padding:10px;background:#0a1b2e;border:1px solid #1b3d5d;border-radius:8px}
+.coin-detail-stat small{display:block;color:#91aac7;font-size:10px;margin-bottom:5px}
+.coin-detail-stat b{font-size:13px}
+.coin-detail-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.coin-detail-actions button{border:1px solid #2879b8;background:#124b83;color:white;padding:10px;border-radius:8px;font-weight:900}
+@media(max-width:650px){#heatGrid.coin-list .heat-cell .coin-actions button{font-size:9px;padding:7px 1px}}
+</style>
+<div id="coinDetailModal" aria-hidden="true"><div class="coin-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="coinDetailTitle"><div class="coin-detail-head"><h2 id="coinDetailTitle">Coin detayı</h2><button type="button" id="coinDetailClose" class="paper-close">✕</button></div><div id="coinDetailContent"></div><div class="coin-detail-actions"><button type="button" id="coinDetailBuy">SANAL AL</button><button type="button" id="coinDetailSell" style="background:#70283a;border-color:#e85c79">SANAL SAT</button><button type="button" id="coinDetailChart">GRAFİĞİ AÇ</button></div></div></div>
+<script id="v29-coin-actions-engine">
+(()=> {
+ const modal=document.getElementById('coinDetailModal'),content=document.getElementById('coinDetailContent');
+ let selected={symbol:'BTCUSDT',price:0,change:0,volume:0};
+ const fmt=(n,d=6)=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:d});
+ function openDetail(card){
+  selected={symbol:card.dataset.symbol,price:+card.dataset.price,change:+card.dataset.change,volume:+card.dataset.volume};
+  document.getElementById('coinDetailTitle').textContent=selected.symbol;
+  content.innerHTML='<div class="coin-detail-grid"><div class="coin-detail-stat"><small>Canlı fiyat</small><b>'+fmt(selected.price)+' USDT</b></div><div class="coin-detail-stat"><small>24 saat değişim</small><b class="'+(selected.change>=0?'up':'down')+'">'+(selected.change>=0?'+':'')+fmt(selected.change,2)+'%</b></div><div class="coin-detail-stat"><small>24 saat hacim</small><b>'+fmt(selected.volume,0)+' USDT</b></div><div class="coin-detail-stat"><small>Piyasa</small><b>Binance Spot</b></div></div><p class="scan-note">Fiyat ve hacim Binance tarafından sunulan herkese açık Spot ticker verisinden alınır. Bu ekran yatırım tavsiyesi veya emir onayı değildir.</p>';
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+ }
+ function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
+ document.getElementById('coinDetailClose').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.getElementById('coinDetailBuy').addEventListener('click',()=>{close();window.kradarOpenPaperTrade?.(selected.symbol,selected.price,'BUY')});
+ document.getElementById('coinDetailSell').addEventListener('click',()=>{close();window.kradarOpenPaperTrade?.(selected.symbol,selected.price,'SELL')});
+ document.getElementById('coinDetailChart').addEventListener('click',()=>{const sym=selected.symbol.replace('USDT','USDT');close();const input=document.getElementById('tvSymbolInput');if(input)input.value=sym;document.getElementById('tvLoadSymbol')?.click();document.querySelector('aside .nav[data-page="chart"]')?.click()});
+ document.getElementById('heatGrid').addEventListener('click',e=>{
+  const chart=e.target.closest('[data-coin-chart]');
+  if(chart){e.stopPropagation();const sym=chart.dataset.coinChart;const input=document.getElementById('tvSymbolInput');if(input)input.value=sym;document.getElementById('tvLoadSymbol')?.click();document.querySelector('aside .nav[data-page="chart"]')?.click();return}
+  const detail=e.target.closest('[data-coin-detail]');if(detail){e.stopPropagation();const card=detail.closest('.coin-action-card');if(card)openDetail(card);return}
+  const card=e.target.closest('.coin-action-card');if(card&&!e.target.closest('button'))openDetail(card);
+ });
+})();
+</script>
 </body></html>
