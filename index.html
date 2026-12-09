@@ -370,6 +370,55 @@ button:hover{filter:brightness(1.18)}
 @media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:flex;overflow-x:auto;gap:4px;padding:7px}.nav{white-space:nowrap}.rdr-header{grid-template-columns:1fr auto;height:74px}.rdr-header .logo{width:48px;height:48px}.grid-main,main[data-current-page="home"] .grid-main{grid-template-columns:1fr}.longshort{grid-template-columns:1fr 1fr}.ls{min-height:125px}.bottom{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.rdr-header{height:64px;display:flex;padding:5px 9px;gap:6px}.rdr-header .brand{font-size:14px;gap:7px}.rdr-header .logo{width:40px;height:40px;font-size:13px}.rdr-header .tag{font-size:7px}.rdr-header .header-right{gap:7px;font-size:9px}.rdr-pro-crown{display:none}.layout{display:block}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.ticker{grid-template-columns:repeat(7,120px)}main{padding:8px 7px 18px}.home-welcome{padding:9px 11px!important}.grid-main,main[data-current-page="home"] .grid-main{grid-template-columns:1fr}.longshort{grid-template-columns:1fr 1fr}.ls{padding:10px;min-height:125px}.ls strong{font-size:19px}#tradingViewModule .chartbox{height:290px!important}.bottom{grid-template-columns:1fr}.bottom>:last-child{grid-column:auto}#heatGrid.coin-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
+<style id="rdr-reference-1-exact-layout">
+/* Reference 1: rebuild the actual home-screen composition, not just recolor it. */
+@media(min-width:901px){
+ body{min-width:1100px}
+ .rdr-header{height:94px;grid-template-columns:minmax(360px,1.25fr) minmax(250px,.8fr) minmax(280px,.9fr);padding:7px 18px;gap:14px}
+ .rdr-header .logo{width:72px;height:72px;font-size:24px}
+ .layout{grid-template-columns:190px minmax(0,1fr);min-height:calc(100vh - 94px)}
+ aside{position:relative;min-height:calc(100vh - 94px);padding:14px 9px}
+ main{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row;align-content:start;gap:9px;padding:10px 12px 24px;max-width:none}
+ main>.home-welcome{display:none!important}
+ main>#ticker{grid-column:1/-1;grid-row:1;order:1;margin:0}
+ main>.grid4{grid-column:1/-1;grid-row:2;order:2;margin:0}
+ main>.grid-main{grid-column:1/-1;grid-row:3;order:3;display:grid;grid-template-columns:minmax(0,2.05fr) minmax(300px,.95fr);gap:9px;margin:0}
+ main>#marketHeatmap{grid-column:1/-1;grid-row:7;order:7}
+ main>.bottom{grid-column:1/-1;grid-row:4;order:4;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:9px;margin:0}
+ main>#portfolioModule{grid-column:7/-1;grid-row:5;order:5;margin:0}
+ main>#multiChartModule{grid-column:1/-1;grid-row:8;order:8}
+ main>#liquidityRadar,main>#allBinanceScanner{grid-column:1/-1;order:9}
+ main>#futuresModule,main>#botCenterModule,main>#bistModule,main>#aiModule,main>#alarmModule{grid-column:1/-1;order:10}
+ main>.notice,main>.status{grid-column:1/-1;order:20}
+ main>.grid-main>#tradingViewModule{min-width:0}
+ main>.grid-main>#tradingViewModule .chartbox{height:390px!important;min-height:350px!important}
+ main>.grid-main>section.card:last-child{min-width:0;padding:12px;background:linear-gradient(145deg,#071a2d,#090f20);border:1px solid #295e91;box-shadow:0 0 16px #086aff22}
+ main>.grid-main>section.card:last-child .longshort{display:grid;grid-template-columns:1fr;gap:8px}
+ main>.grid-main>section.card:last-child .ls{min-height:90px;padding:12px;border-radius:10px}
+ main>.grid-main>section.card:last-child .section-title{font-size:15px}
+ main>.grid-main>section.card:last-child #signalFeedRows{max-height:180px;overflow:auto}
+ main>.grid-main>section.card:last-child .bar{height:8px}
+ main>.bottom>.card{min-width:0;padding:12px}
+ main>.bottom>.card:first-child{border-color:#a45c18;box-shadow:0 0 14px #ff9b1722}
+ main>.bottom>#whalePanel{border-color:#285e9b}
+ main>#portfolioModule{background:linear-gradient(145deg,#071a30,#090f20);border:1px solid #3269a0;box-shadow:0 0 15px #087cff22}
+ main>#portfolioModule .scan-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ main>#portfolioModule .scan-stats span{padding:9px;background:#0b2037;border:1px solid #1d456b;border-radius:8px}
+ main>.grid4 .card{min-height:76px}
+ main>.grid4 .metric{font-size:20px}
+ main>#marketHeatmap{margin-top:0!important}
+}
+@media(max-width:900px){
+ main{display:flex!important;flex-direction:column;gap:9px}
+ main>.home-welcome{display:none!important}
+ main>#ticker{order:1}
+ main>.grid4{order:2}
+ main>.grid-main{order:3}
+ main>.bottom{order:4}
+ main>#portfolioModule{order:5}
+ main>#marketHeatmap{order:6}
+}
+</style>
 </head>
 <body>
 <nav class="paribu-nav" aria-label="Hızlı menü">
