@@ -805,7 +805,7 @@ let multiWaitCount=0;const multiWait=setInterval(()=>{if(window.TradingView){cle
 (()=>{
  const main=document.querySelector('main'); if(!main)return;
  const groups={
-  home:['.home-welcome','#ticker','.grid4','#marketHeatmap','.grid-main','.bottom','#portfolioModule'],
+  home:['.home-welcome','#ticker','.grid4','#referenceDashboard','#marketHeatmap'],
   spot:['#ticker','#marketHeatmap','#allBinanceScanner'],
   futures:['#ticker','#futuresModule'],
   bots:['#botCenterModule'],
@@ -817,7 +817,7 @@ let multiWaitCount=0;const multiWait=setInterval(()=>{if(window.TradingView){cle
   portfolio:['#ticker','#portfolioModule'],
   alarm:['#ticker','#alarmModule']
  };
- const all=['.home-welcome','#ticker','.grid4','#marketHeatmap','#allBinanceScanner','.grid-main','#multiChartModule','.bottom','#futuresModule','#botCenterModule','#bistModule','#aiModule','#portfolioModule','#alarmModule','.notice','.status'];
+ const all=['.home-welcome','#ticker','.grid4','#referenceDashboard','#marketHeatmap','#allBinanceScanner','.grid-main','#multiChartModule','.bottom','#futuresModule','#botCenterModule','#bistModule','#aiModule','#portfolioModule','#alarmModule','.notice','.status'];
  const nodes=all.flatMap(sel=>Array.from(main.querySelectorAll(sel))).filter((el,i,a)=>a.indexOf(el)===i);
  function show(page){main.dataset.currentPage=page;const selectors=groups[page]||groups.home;const visible=new Set(selectors.flatMap(sel=>Array.from(main.querySelectorAll(sel))));
   nodes.forEach(el=>{const on=visible.has(el);el.dataset.viewHidden=on?'0':'1';el.style.display=on?'':'none';});
