@@ -471,6 +471,14 @@ main{display:block!important;max-width:none!important;padding:10px 12px!importan
 <div class="tick"><b>BNB / USDT</b><strong id="BNBUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
 <div class="tick"><b>SOL / USDT</b><strong id="SOLUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
 <div class="tick"><b>XRP / USDT</b><strong id="XRPUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
+<div class="tick"><b>DOGE / USDT</b><strong id="DOGEUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
+<div class="tick"><b>PEPE / USDT</b><strong id="PEPEUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
+<div class="tick"><b>TRUMP / USDT</b><strong id="TRUMPUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
+</div>
+<div class="tick"><b>ETH / USDT</b><strong id="ETHUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
+<div class="tick"><b>BNB / USDT</b><strong id="BNBUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
+<div class="tick"><b>SOL / USDT</b><strong id="SOLUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
+<div class="tick"><b>XRP / USDT</b><strong id="XRPUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
 <div class="tick"><b>TRUMP / USDT</b><strong id="TRUMPUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
 <div class="tick"><b>PEPE / USDT</b><strong id="PEPEUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
 <div class="tick"><b>DOGE / USDT</b><strong id="DOGEUSDT">—</strong><small class="muted">Canlı piyasa verisi</small></div>
@@ -636,7 +644,7 @@ const sync=()=>{const x=document.getElementById('BTCUSDT'),p=document.getElement
 })();
 </script>
 <script>
-const symbols=['btcusdt','ethusdt','bnbusdt','solusdt','xrpusdt','trumpusdt','dogeusdt'];
+const symbols=['btcusdt','ethusdt','bnbusdt','solusdt','xrpusdt','dogeusdt','pepeusdt','trumpusdt'];
 const latest={}; let ws, retry=1000, lastMessage=0;
 const fmt=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:6});
 function connect(){
