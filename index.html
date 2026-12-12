@@ -435,6 +435,22 @@ main{display:block!important;max-width:none!important;padding:10px 12px!importan
 }
 @media(max-width:900px){#referenceDashboard{display:flex;flex-direction:column;gap:9px}.ref-main-row,.ref-middle-row,.ref-bottom-row{display:flex;flex-direction:column;gap:9px}#refChartSlot #tradingViewModule .chartbox{height:260px!important}#refSignalSlot .longshort{grid-template-columns:1fr 1fr}}
 </style>
+<style id="cg-alarm-styles">
+.cg-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.cg-metric,.cg-panel{min-width:0;background:linear-gradient(145deg,#0b2038,#071426);border:1px solid #1c4266;border-radius:10px;padding:12px}
+.cg-metric small{display:block;color:#8eaccd;font-size:10px;font-weight:800;letter-spacing:.5px}
+.cg-metric b{display:block;font-size:21px;margin:7px 0;color:#eaf5ff;overflow-wrap:anywhere}
+.cg-metric span{display:block;color:#9ab3d0;font-size:11px}
+.cg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cg-wide{grid-column:1/-1}
+.cg-panel .section-title{margin-bottom:8px}
+.cg-api-state{border:1px dashed #7a5b2b;border-radius:8px;padding:10px;color:#ffc96b;font-size:11px}
+.cg-api-state b{display:block;margin-top:5px}
+.cg-event{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #1b3651;font-size:11px}
+.cg-event:last-child{border:0}
+.cg-event b{color:#e8f4ff}
+@media(max-width:650px){.cg-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.cg-metric{padding:9px}.cg-metric b{font-size:17px}.cg-grid{grid-template-columns:1fr}.cg-wide{grid-column:auto}}
+</style>
 </head>
 <body>
 <nav class="paribu-nav" aria-label="Hızlı menü">
@@ -617,9 +633,29 @@ main{display:block!important;max-width:none!important;padding:10px 12px!importan
  <div style="overflow:auto"><table class="module-table"><thead><tr><th>Parite</th><th>Yön</th><th>Giriş</th><th>Miktar</th><th>Teminat</th><th></th></tr></thead><tbody id="paperRows"><tr><td colspan="6">Açık pozisyon yok.</td></tr></tbody></table></div>
 </section>
 <section class="module-card" id="alarmModule">
- <div class="section-title">⚙ ALARM MERKEZİ <span class="pill" id="alarmState">Tarayıcı açıkken kontrol</span></div>
- <p class="scan-note">Kripto fiyat alarmları Binance ticker API ile 30 saniyede bir kontrol edilir. Sayfa kapalıyken alarm garantisi yoktur. BIST alarmı için fiyatı elle güncellemen gerekir.</p>
- <div class="scan-controls"><input id="alarmSymbol" placeholder="BTCUSDT"><select id="alarmDirection"><option value="above">Üstüne çıkarsa</option><option value="below">Altına inerse</option></select><input id="alarmPrice" type="number" placeholder="Hedef fiyat"><button id="alarmAdd">Alarm kur</button><button id="alarmNotify" class="secondary">Bildirim izni</button></div>
+ <div class="section-title">⚡ COINGLASS RADAR · AKILLI ALARM MERKEZİ <span class="pill" id="alarmState">Bağlantı hazırlanıyor</span></div>
+ <p class="scan-note">Vadeli piyasa verileri Binance Futures herkese açık API ve WebSocket akışından okunur. CoinGlass'a özel likidasyon heatmap, ETF ve on-chain verileri için ayrıca CoinGlass API/backend bağlantısı gerekir; bu alanlarda sahte veri gösterilmez.</p>
+ <div class="scan-controls">
+  <label>Parite <select id="cgSymbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option></select></label>
+  <button id="cgRefresh">Verileri yenile</button><button id="alarmNotify" class="secondary">Bildirim izni</button>
+  <span class="pill" id="cgFeedState">Veri bekleniyor</span>
+ </div>
+ <div class="cg-metrics">
+  <div class="cg-metric"><small>OPEN INTEREST</small><b id="cgOi">—</b><span id="cgOiChange">Değişim bekleniyor</span></div>
+  <div class="cg-metric"><small>FUNDING RATE</small><b id="cgFunding">—</b><span id="cgFundingNext">Sonraki fonlama: —</span></div>
+  <div class="cg-metric"><small>GLOBAL LONG / SHORT</small><b id="cgGlobalLs">—</b><span id="cgGlobalLsNote">Hesap oranı</span></div>
+  <div class="cg-metric"><small>TOP TRADER L/S</small><b id="cgTopLs">—</b><span>En büyük hesaplar</span></div>
+  <div class="cg-metric"><small>TAKER BUY / SELL</small><b id="cgTaker">—</b><span id="cgTakerNote">Agresif işlem oranı</span></div>
+  <div class="cg-metric"><small>CANLI CVD</small><b id="cgCvd">0 USDT</b><span id="cgCvdNote">Akış bağlantısı bekleniyor</span></div>
+ </div>
+ <div class="cg-grid">
+  <div class="cg-panel"><div class="section-title">🧨 CANLI LİKİDASYON AKIŞI <span class="pill">Binance Futures</span></div><div id="cgLiquidations" class="scan-note">Büyük LONG/SHORT tasfiyeleri bekleniyor.</div></div>
+  <div class="cg-panel"><div class="section-title">🧠 AKILLI PİYASA ALARMLARI <span class="pill">Otomatik izleme</span></div><div id="cgSmartAlerts" class="scan-note">OI, funding, Long/Short ve taker akışı izleniyor.</div></div>
+  <div class="cg-panel cg-wide"><div class="section-title">🔥 LİKİDASYON HEATMAP <span class="pill">API bağlantısı gerekli</span></div><p class="scan-note">Gerçek CoinGlass likidasyon yoğunluk haritası bu sürümde henüz bağlı değil. API anahtarı güvenli sunucuya eklendiğinde fiyat seviyeleri ve yoğunluk katmanı burada gösterilecek. Şimdilik Binance'ın gerçekleşen likidasyon akışı canlı izlenir.</p><div class="cg-api-state">COINGLASS API: <b>BAĞLANMADI · VERİ GÖSTERİLMİYOR</b></div></div>
+ </div>
+ <div class="section-title" style="margin-top:18px">🎯 FİYAT ALARMLARI</div>
+ <p class="scan-note">Fiyat alarmları Binance Spot ticker API ile 30 saniyede bir kontrol edilir. Tarayıcı kapalıyken bildirim garantisi yoktur.</p>
+ <div class="scan-controls"><input id="alarmSymbol" placeholder="BTCUSDT"><select id="alarmDirection"><option value="above">Üstüne çıkarsa</option><option value="below">Altına inerse</option></select><input id="alarmPrice" type="number" placeholder="Hedef fiyat"><button id="alarmAdd">Alarm kur</button></div>
  <div id="alarmRows" class="scan-note">Henüz alarm yok.</div>
 </section>
 
@@ -801,6 +837,63 @@ let multiWaitCount=0;const multiWait=setInterval(()=>{if(window.TradingView){cle
 
 
 
+<script id="cg-alarm-engine">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+ const base='https://fapi.binance.com';
+ let oiPrevious=null,cvd=0,ws=null,wsSymbol='',liqs=[],alertTimes={},lastOiAlert=0;
+ const cooldown=300000;
+ function state(t,ok=false){const e=$('alarmState');if(e)e.textContent=t;e&& (e.style.color=ok?'#00e68a':'#ffc247')}
+ async function api(path){const r=await fetch(base+path,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+ function pushAlert(key,title,detail){
+  const now=Date.now();if(now-(alertTimes[key]||0)<cooldown)return;alertTimes[key]=now;
+  const host=$('cgSmartAlerts');if(!host)return;
+  const row=document.createElement('div');row.className='cg-event';const left=document.createElement('span');left.innerHTML='<b>'+title+'</b><br>'+detail;const right=document.createElement('small');right.textContent=new Date().toLocaleTimeString('tr-TR');row.append(left,right);host.prepend(row);
+  while(host.children.length>8)host.lastElementChild.remove();
+  if('Notification'in window&&Notification.permission==='granted')new Notification('Kripto Radar · '+title,{body:detail});
+ }
+ async function refresh(){
+  const symbol=$('cgSymbol')?.value||'BTCUSDT';state('Veriler alınıyor…');
+  try{
+   const enc=encodeURIComponent(symbol);
+   const paths=['/fapi/v1/openInterest?symbol='+enc,'/fapi/v1/premiumIndex?symbol='+enc,'/futures/data/globalLongShortAccountRatio?symbol='+enc+'&period=5m&limit=2','/futures/data/topLongShortPositionRatio?symbol='+enc+'&period=5m&limit=1','/futures/data/takerlongshortRatio?symbol='+enc+'&period=5m&limit=1'];
+   const [oi,mark,global,top,taker]=await Promise.all(paths.map(api));
+   const oiVal=+oi.openInterest, funding=+mark.lastFundingRate, gl=global.at(-1),prev=global.at(-2),tp=top.at(-1),tk=taker.at(-1);
+   $('cgOi').textContent=fmt(oiVal,2)+' '+symbol.replace('USDT','');
+   if(oiPrevious!==null&&oiPrevious>0){const pct=(oiVal/oiPrevious-1)*100;$('cgOiChange').textContent=(pct>=0?'+':'')+fmt(pct,3)+'% son ölçüme göre';if(Math.abs(pct)>=2)pushAlert('oi-'+symbol,'OI HIZLI DEĞİŞİM',symbol+' açık pozisyon miktarı '+fmt(pct,2)+'% değişti.')}
+   else $('cgOiChange').textContent='İlk ölçüm alındı';
+   oiPrevious=oiVal;
+   $('cgFunding').textContent=fmt(funding*100,4)+'%';$('cgFunding').style.color=Math.abs(funding)>=.0005?'#ffc247':'#eaf5ff';
+   $('cgFundingNext').textContent='Sonraki fonlama: '+(mark.nextFundingTime?new Date(+mark.nextFundingTime).toLocaleTimeString('tr-TR'):'—');
+   if(Math.abs(funding)>=.0005)pushAlert('fund-'+symbol,'FUNDING AŞIRILIĞI',symbol+' fonlama oranı '+fmt(funding*100,4)+'%.');
+   if(gl){const ratio=+gl.longShortRatio;$('cgGlobalLs').textContent=fmt(ratio,3);$('cgGlobalLsNote').textContent='Long '+fmt(+gl.longAccount*100,1)+'% · Short '+fmt(+gl.shortAccount*100,1)+'%';if(ratio>=2||ratio<=.5)pushAlert('global-'+symbol,'LONG/SHORT DENGESİZLİĞİ',symbol+' global hesap oranı '+fmt(ratio,2)+'.')}
+   if(tp){const ratio=+tp.longShortRatio;$('cgTopLs').textContent=fmt(ratio,3);if(ratio>=2||ratio<=.5)pushAlert('top-'+symbol,'BÜYÜK HESAP POZİSYON DENGESİ',symbol+' top trader pozisyon oranı '+fmt(ratio,2)+'.')}
+   if(tk){const ratio=+tk.buySellRatio;$('cgTaker').textContent=fmt(ratio,3);$('cgTakerNote').textContent='Alım hacmi / satım hacmi';if(ratio>=1.5||ratio<=.67)pushAlert('taker-'+symbol,'AGRESİF ALIM/SATIM BASKISI',symbol+' taker buy/sell oranı '+fmt(ratio,2)+'.')}
+   $('cgFeedState').textContent='Binance Futures · '+new Date().toLocaleTimeString('tr-TR');state('Canlı veri aktif',true);
+  }catch(e){state('Veri bağlantı hatası');$('cgFeedState').textContent='API erişimi bekleniyor';console.warn('CoinGlass radar public futures data:',e)}
+ }
+ function connect(symbol){
+  if(ws&&wsSymbol===symbol&&ws.readyState<=1)return;
+  if(ws){try{ws.close()}catch(e){}}
+  wsSymbol=symbol;cvd=0;liqs=[];$('cgCvd').textContent='0 USDT';$('cgLiquidations').textContent='Likidasyon akışı bekleniyor…';
+  try{
+   const lower=symbol.toLowerCase();ws=new WebSocket('wss://fstream.binance.com/stream?streams='+lower+'@aggTrade/'+lower+'@forceOrder');
+   ws.onopen=()=>{$('cgCvdNote').textContent='AggTrade akışı bağlı'};
+   ws.onmessage=ev=>{try{const packet=JSON.parse(ev.data),d=packet.data||packet;
+    if(d.e==='aggTrade'){const quote=+d.p*+d.q;cvd+=d.m?-quote:quote;$('cgCvd').textContent=(cvd>=0?'+':'')+fmt(cvd,0)+' USDT';$('cgCvd').style.color=cvd>=0?'#00e68a':'#ff496b'}
+    if(d.e==='forceOrder'&&d.o){const o=d.o,notional=+o.p*+o.q,side=o.S==='SELL'?'LONG tasfiyesi':'SHORT tasfiyesi';const item={side,price:+o.p,notional,time:Date.now()};liqs.unshift(item);liqs=liqs.slice(0,12);$('cgLiquidations').innerHTML=liqs.map(x=>'<div class="cg-event"><span><b>'+x.side+'</b><br>'+fmt(x.price,5)+' USDT</span><span>'+fmt(x.notional,0)+' USDT<br><small>'+new Date(x.time).toLocaleTimeString('tr-TR')+'</small></span></div>').join('');if(notional>=100000)pushAlert('liq-'+symbol+'-'+side,'BÜYÜK LİKİDASYON',symbol+' '+side+' · '+fmt(notional,0)+' USDT')}
+   }catch(e){}};
+   ws.onclose=()=>{$('cgCvdNote').textContent='Akış kesildi · yeniden bağlanmak için yenile';};
+   ws.onerror=()=>{$('cgCvdNote').textContent='WebSocket bağlantısı kurulamadı'};
+  }catch(e){$('cgCvdNote').textContent='Canlı akış kullanılamıyor'}
+ }
+ $('cgRefresh')?.addEventListener('click',()=>{refresh();connect($('cgSymbol').value)});
+ $('cgSymbol')?.addEventListener('change',()=>{oiPrevious=null;refresh();connect($('cgSymbol').value)});
+ $('alarmNotify')?.addEventListener('click',async()=>{if(!('Notification'in window)){state('Bildirim desteklenmiyor');return}const p=await Notification.requestPermission();state('Bildirim izni: '+p,p==='granted')});
+ refresh();connect($('cgSymbol')?.value||'BTCUSDT');setInterval(refresh,30000);
+})();
+</script>
 <script id="v11-page-navigation">
 (()=>{
  const main=document.querySelector('main'); if(!main)return;
