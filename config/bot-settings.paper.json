@@ -19,7 +19,20 @@
     "riskPercentPerTrade": 1,
     "entryOrderTimeoutSeconds": 8,
     "repriceBeforeCancel": true,
-    "protectiveExit": "paper-stop-market"
+    "protectiveExit": "paper-stop-market",
+    "trailingStop": {
+      "enabled": true,
+      "activationProfitPercent": 1,
+      "drawdownFromPeakPercent": 2,
+      "reference": "highest-traded-price-since-entry",
+      "activationCondition": "highestPriceAtOrAboveEntryPlusActivationPercent",
+      "stopFormula": "highestPrice * (1 - drawdownFromPeakPercent / 100)",
+      "ratchetOnlyUp": true,
+      "trigger": "market-price-at-or-below-trailing-stop",
+      "execution": "paper-market-sell",
+      "includeFeesAndSlippageInPnl": true,
+      "realOrders": false
+    }
   },
   "futures": {
     "enabled": true,
