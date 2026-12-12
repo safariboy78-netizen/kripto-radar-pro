@@ -890,7 +890,6 @@ let multiWaitCount=0;const multiWait=setInterval(()=>{if(window.TradingView){cle
  }
  $('cgRefresh')?.addEventListener('click',()=>{refresh();connect($('cgSymbol').value)});
  $('cgSymbol')?.addEventListener('change',()=>{oiPrevious=null;refresh();connect($('cgSymbol').value)});
- $('alarmNotify')?.addEventListener('click',async()=>{if(!('Notification'in window)){state('Bildirim desteklenmiyor');return}const p=await Notification.requestPermission();state('Bildirim izni: '+p,p==='granted')});
  refresh();connect($('cgSymbol')?.value||'BTCUSDT');setInterval(refresh,30000);
 })();
 </script>
