@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "project": "Kripto Radar Pro",
+  "mode": "paper",
+  "liveOrders": false,
+  "exchange": {
+    "name": "Binance",
+    "marketData": "public-websocket",
+    "restFallbackEnabled": true,
+    "restFallbackIntervalSeconds": 15
+  },
+  "spot": {
+    "enabled": true,
+    "side": "both",
+    "execution": "paper-limit",
+    "signalTimeframes": ["1m", "5m", "15m", "1h"],
+    "universe": "all-trading-usdt-spot-pairs",
+    "excludeLeveragedTokens": true,
+    "riskPercentPerTrade": 1,
+    "entryOrderTimeoutSeconds": 8,
+    "repriceBeforeCancel": true,
+    "protectiveExit": "paper-stop-market",
+    "trailingStop": {
+      "enabled": true,
+      "activationProfitPercent": 1,
+      "drawdownFromPeakPercent": 2,
+      "reference": "highest-traded-price-since-entry",
+      "activationCondition": "highestPriceAtOrAboveEntryPlusActivationPercent",
+      "stopFormula": "highestPrice * (1 - drawdownFromPeakPercent / 100)",
+      "ratchetOnlyUp": true,
+      "trigger": "market-price-at-or-below-trailing-stop",
+      "execution": "paper-market-sell",
+      "includeFeesAndSlippageInPnl": true,
+      "realOrders": false
+    }
+  },
+  "futures": {
+    "enabled": true,
+    "market": "USDT-M-PERPETUAL",
+    "side": "both",
+    "leverage": 5,
+    "marginMode": "ISOLATED",
+    "execution": "paper-limit",
+    "signalTimeframes": ["1m", "5m", "15m", "1h"],
+    "riskPercentPerTrade": 1,
+    "entryOrderTimeoutSeconds": 8,
+    "repriceBeforeCancel": true,
+    "protectiveExit": "paper-stop-market",
+    "positionSizing": "risk-budget-divided-by-stop-distance"
+  },
+  "pumpDump": {
+    "enabled": true,
+    "universe": "all-trading-usdt-spot-pairs",
+    "earlyDetectionStreams": ["aggTrade", "ticker", "bookTicker", "kline_1m"],
+    "confirmTimeframes": ["1m", "5m"],
+    "minimumLiquidityGateForPaperEntry": true,
+    "alertsOnlyUntilSignalConfirmation": true
+  },
+  "riskControls": {
+    "maxRiskPercentPerTrade": 1,
+    "maxConcurrentOpenRiskPercent": 3,
+    "maxDailyDrawdownPercent": 3,
+    "cooldownAfterStopMinutes": 15,
+    "rejectWideSpread": true,
+    "rejectInsufficientDepth": true,
+    "rejectStaleMarketData": true,
+    "neverAverageDownAutomatically": true
+  },
+  "notifications": {
+    "telegramEnabled": true,
+    "notifyOnQualifiedSignal": true,
+    "notifyOnPaperEntry": true,
+    "notifyOnPartialTakeProfit": true,
+    "notifyOnExit": true,
+    "notifyOnFeedDisconnect": true
+  },
+  "safety": {
+    "allowLiveOrders": false,
+    "allowApiTradeEndpoints": false,
+    "allowWithdrawals": false,
+    "paperOnly": true
+  }
+}
